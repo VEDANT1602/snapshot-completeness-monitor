@@ -38,3 +38,11 @@ class SnapshotTests(unittest.TestCase):
     def test_streams_isolated(self):
         self.m.admit('y',[page('one',1,['z'])]);self.assertEqual({'a','b'},self.m.state('x'))
     def test_committed_manifest(self):verify_manifest()
+
+    def test_missing_next_cursor_cannot_clear_the_population(self):
+        truncated = page('two', 2, [])
+        del truncated['next_cursor']
+        with self.assertRaises(ValueError):
+            self.m.admit('x', [truncated])
+        self.assertEqual({'a', 'b'}, self.m.state('x'))
+        self.assertEqual([], self.m.ledger())

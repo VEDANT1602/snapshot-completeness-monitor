@@ -1,7 +1,7 @@
-# References and development
+# Why compare full snapshots?
 
-Developed for Vedant Thaker with AI implementation assistance. This is new independent portfolio work created November 2026. It demonstrates methods; it does not establish historical employment, client adoption, business impact, publication or hardware performance.
+The reference suggested tracking a changing population. This fixture asks a narrower question: whether a partial fetch can falsely remove members from a stored snapshot. Its member IDs and responses are invented.
 
-Conceptual reference: [GitHub Tracker](https://github.com/KalyanM45/GitPulse/blob/8af259174045fce5c081b36e36b407df82834823/README.md), listed in [KalyanM45/AI-Project-Gallery](https://github.com/KalyanM45/AI-Project-Gallery) at index commit `04a210263e266c68f8c44546c1007fd8bd85ade1`. The narrower decision and implementation here are independently designed.
+Conceptual reference: [GitHub Tracker](https://github.com/KalyanM45/GitPulse/blob/8af259174045fce5c081b36e36b407df82834823/README.md), listed in [KalyanM45/AI-Project-Gallery](https://github.com/KalyanM45/AI-Project-Gallery) at index commit `04a210263e266c68f8c44546c1007fd8bd85ade1`.
 
-No source code, notebook cells, datasets, weights, media, performance figures or report wording were copied. Upstream root licensing is incomplete or uncertain, and linked projects may have different terms. This repository's MIT license applies only to the original implementation and fixtures here.
+Vedant Thaker used AI assistance to implement and test the experiment. The [MIT license](../LICENSE) covers this repository’s code and fictional fixtures.

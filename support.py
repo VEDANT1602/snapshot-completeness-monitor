@@ -12,8 +12,11 @@ def dump(path,value):
 def manifest(output):
     paths=[ROOT/'core.py',ROOT/'generate.py',ROOT/'run.py',ROOT/'support.py']
     paths += sorted(p for folder in ['data','models'] for p in (ROOT/folder).rglob('*') if p.is_file())
-    paths += sorted(p for p in Path(output).rglob('*') if p.is_file() and p.name!='manifest.json')
-    hashes={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    # Use portable artifact names even when the caller selects a different output directory.
+    for artifact in sorted(Path(output).glob('*')):
+        if artifact.is_file() and artifact.name != 'manifest.json':
+            hashes['results/' + artifact.name] = hashlib.sha256(artifact.read_bytes()).hexdigest()
     dump(Path(output)/'manifest.json',{'sha256':hashes})
 
 def verify_manifest():

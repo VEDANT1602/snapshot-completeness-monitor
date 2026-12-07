@@ -1,7 +1,5 @@
-# Complete before different
+# Membership changes after incomplete reads
 
-Across 9 authored update attempts after initialization, the complete-snapshot monitor emits 8 correct change events, 0 false events and misses 0. Union-of-response differencing emits 10 false events, including 6 false losses, and misses 1. Ground truth contains 8 gain/loss events.
+The fixture contains 8 expected changes across 9 updates. Admitting complete snapshots produced 8 correct events, 0 false events and 0 misses. Comparing the union of each response produced 10 false events, including 6 losses, and missed 1.
 
-The usual failure is treating a partial response as the complete population. My admission contract verifies a terminal cursor chain, stable snapshot version, unique membership and advancing sequence, then commits the head and events together. An empty complete snapshot is valid; an incomplete nonempty one is withheld.
-
-This is a deliberately adversarial fixture of pagination boundaries with orderly connection reopen, not a killed-process, remote-service or distributed consistency benchmark. A real integration needs provider snapshot/version semantics. The next step is contract-testing a chosen provider's actual pagination guarantees.
+The monitor requires one consistent version and an explicit end to its cursor chain. An empty complete snapshot removes the previous members. An incomplete snapshot leaves them in place. The SQLite connection is reopened between attempts. [Decisions by update](decisions.json) · [Committed changes](event-ledger.json)

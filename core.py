@@ -15,7 +15,9 @@ def assemble(pages):
         if isinstance(seq,bool) or not isinstance(seq,int) or seq<1:raise ValueError('positive integer sequence required')
         if sid is None:sid,sequence=p['snapshot_id'],seq
         if (p['snapshot_id'],seq)!=(sid,sequence):raise ValueError('mixed snapshot versions')
-        cursor=p.get('cursor');nxt=p.get('next_cursor')
+        if 'next_cursor' not in p:
+            raise ValueError('next_cursor must declare a successor or explicit null')
+        cursor=p.get('cursor');nxt=p['next_cursor']
         if not isinstance(cursor,str) or not cursor or (nxt is not None and (not isinstance(nxt,str) or not nxt)):raise ValueError('invalid cursor')
         if not isinstance(p.get('terminal'),bool):raise ValueError('terminal evidence required')
         if p['terminal']!=(nxt is None):raise ValueError('terminal flag and next cursor disagree')
